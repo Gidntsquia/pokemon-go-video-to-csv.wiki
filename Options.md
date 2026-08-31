@@ -7,24 +7,24 @@ node scripts/scan-video.mjs <video.mp4> [options]
   --quiet         only print the summary line
 ```
 
-Roughly half the length of the recording: a 28-second clip of 15 Pokemon
-scans in about 14 seconds.
+Takes roughly half as long as the recording: a 28-second clip of 15
+Pokemon scans in about 14 seconds.
 
-`scripts/scan.sh` wraps this: it runs setup if `vendor/pvpoke` is missing,
+`scripts/scan.sh` wraps this — it runs setup if `vendor/pvpoke` is missing,
 checks ffmpeg/`powershell.exe` are reachable, then calls `scan-video.mjs`
-with `out/<video-name>.csv` as the default `--out`. Any flag above passes
-straight through:
+with `out/<video-name>.csv` as the default `--out`. Any flag above still
+works:
 
 ```bash
 scripts/scan.sh my-box.mp4 --interval 0.5
 ```
 
-Diff a scan against a hand-checked reference CSV with
+To check a scan against a CSV you've already hand-verified, use
 `scripts/verify.mjs` (or `npm run verify --`):
 
 ```bash
 node scripts/verify.mjs out/scanned.csv reference.csv [--min N] [--ignore level,cp]
 ```
 
-Prints per-row mismatches and exits non-zero below 100% match (`--min N` to
-relax the threshold, `--ignore` to skip specific columns).
+It prints per-row mismatches and exits non-zero if the match is below 100%
+(`--min N` to relax that, `--ignore` to skip specific columns).
